@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Karina ❀</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Dancing Script', cursive;
+}
+
+/* ================= FONDO AURORA PASTEL ================= */
+#magic-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, #d8b4fe, #e0bbff, #cdb4ff);
+    overflow: hidden;
+}
+.aurora {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.1), transparent 70%);
+    mix-blend-mode: screen;
+    filter: blur(120px);
+    animation: auroraMove 25s ease-in-out infinite, auroraColor 15s ease-in-out infinite alternate;
+}
+.aurora:nth-child(2) {
+    animation-duration: 35s, 20s;
+    background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.08), transparent 70%);
+    filter: blur(100px);
+}
+.aurora:nth-child(3) {
+    animation-duration: 45s, 25s;
+    background: radial-gradient(circle at 70% 60%, rgba(255,255,255,0.06), transparent 70%);
+    filter: blur(140px);
+}
+@keyframes auroraMove {
+    0% { transform: translateX(0) translateY(0) rotate(0deg); }
+    50% { transform: translateX(50px) translateY(30px) rotate(15deg); }
+    100% { transform: translateX(0) translateY(0) rotate(0deg); }
+}
+@keyframes auroraColor {
+    0% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(20deg); }
+    100% { filter: hue-rotate(0deg); }
+}
+
+/* ================= PORTAL ================= */
+#portal {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #F9A8D4, #DEAAFF);
+    box-shadow: 0 0 50px #F9A8D4, 0 0 80px #DEAAFF, 0 0 120px #F9A8D4;
+    cursor: pointer;
+    animation: floatPortal 3s ease-in-out infinite alternate;
+    z-index: 1000;
+}
+@keyframes floatPortal {
+    0% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -48%) scale(1.05); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ================= TITULO ================= */
+#title {
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    font-size: 5em;
+    font-weight: bold;
+    color: #DEAAFF;
+    text-shadow: 0 0 5px #ffffff, 0 0 15px #F9A8D4, 0 0 25px #DEAAFF, 0 0 35px #F9A8D4;
+    opacity: 0;
+    z-index: 1000;
+    animation: floatCute 6s ease-in-out infinite;
+}
+
+/* ================= MENSAJE ================= */
+#message {
+    position: absolute;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    font-size: 1.8em;
+    text-align: center;
+    max-width: 80%;
+    opacity: 0;
+    transition: all 1s ease;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.4);
+    z-index: 500;
+    animation: floatCute 6s ease-in-out infinite;
+    animation-delay: 0.3s;
+}
+
+/* ================= SPOTIFY ================= */
+#spotify {
+    background: transparent;
+    display: none;
+    position: absolute;
+    left: 50%;
+    bottom: 15%;
+    transform: translateX(-50%);
+    z-index: 500;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #DEAAFF, 0 0 30px #F9A8D4, 0 0 50px #B57AFF;
+    animation: glowSpotify 3s ease-in-out infinite alternate;
+}
+
+/* ================= CORAZONES ================= */
+.heart {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: linear-gradient(135deg,#FF9DF5,#B57AFF);
+    transform: rotate(45deg);
+    pointer-events: none;
+    opacity: 0.9;
+    box-shadow: 0 0 8px #FF9DF5, 0 0 15px #B57AFF;
+    animation: spinFall 8s linear forwards;
+    z-index: 300;
+}
+.heart::before,
+.heart::after {
+    content:"";
+    position:absolute;
+    width:16px; height:16px;
+    background:inherit;
+    border-radius:50%;
+}
+.heart::before { top:-8px; left:0;}
+.heart::after { left:-8px; top:0;}
+.heart::after { animation: pulse 2s ease-in-out infinite alternate; }
+@keyframes spinFall {
+    0%{transform: translateY(0) rotate(0deg);}
+    25%{transform: translateY(25vh) rotate(90deg);}
+    50%{transform: translateY(50vh) rotate(180deg);}
+    75%{transform: translateY(75vh) rotate(270deg);}
+    100%{transform: translateY(110vh) rotate(360deg);}
+}
+@keyframes pulse {
+    0% { transform: scale(0.9);}
+    50% { transform: scale(1.2);}
+    100% { transform: scale(0.9);}
+}
+
+/* ================= IMÁGENES FLOTANTES ================= */
+.float-img {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+}
+@keyframes floatAnim {
+    0% {transform: translateY(110vh) rotate(0deg);}
+    50% {transform: translateY(50vh) rotate(15deg);}
+    100% {transform: translateY(-120vh) rotate(30deg);}
+}
+
+/* ================= PARTICULAS SUAVES DEL PORTAL ================= */
+.portal-particle {
+    position: absolute;
+    width: 6px; height:6px;
+    border-radius:50%;
+    background: linear-gradient(135deg,#f3e8ff,#F9A8D4);
+    pointer-events:none;
+    opacity:0.6;
+    animation: softParticle 3s linear infinite;
+    z-index: 600;
+}
+@keyframes softParticle {
+    0% { transform: translate(0,0) scale(0.7); opacity:0.6; }
+    50% { transform: translate(var(--dx), var(--dy)) scale(1); opacity:0.2; }
+    100% { transform: translate(0,0) scale(0.7); opacity:0.6; }
+}
+
+/* ================= FLOTE CUTE ================= */
+@keyframes floatCute {
+    0%   { transform: translateX(-50%) translateY(0px) rotate(0deg); }
+    25%  { transform: translateX(-50%) translateY(-8px) rotate(-1deg); }
+    50%  { transform: translateX(-50%) translateY(-15px) rotate(1deg); }
+    75%  { transform: translateX(-50%) translateY(-8px) rotate(-1deg); }
+    100% { transform: translateX(-50%) translateY(0px) rotate(0deg); }
+}
+
+/* ================= GLOW SPOTIFY ================= */
+@keyframes glowSpotify {
+    0% { box-shadow: 0 0 15px #DEAAFF, 0 0 30px #F9A8D4, 0 0 50px #B57AFF; }
+    50% { box-shadow: 0 0 25px #DEAAFF, 0 0 40px #F9A8D4, 0 0 70px #B57AFF; }
+    100% { box-shadow: 0 0 15px #DEAAFF, 0 0 30px #F9A8D4, 0 0 50px #B57AFF; }
+}
+</style>
+</head>
+<body>
+
+<!-- FONDO AURORA -->
+<div id="magic-bg">
+    <div class="aurora"></div>
+    <div class="aurora"></div>
+    <div class="aurora"></div>
+</div>
+
+<!-- PORTAL -->
+<div id="portal"></div>
+
+<!-- TITULO -->
+<h1 id="title">❀ Para ti, Karina ❀</h1>
+
+<!-- MENSAJE -->
+<div id="message">
+Gracias por estar siempre conmigo, mi amor.<br>
+Gracias por apoyarme y acompañarme en todo.<br><br>
+Todo este tiempo juntos ha sido de los mejores de mi vida,<br>
+y me encantaría pasar este 14 de febrero contigo.<br><br>
+Gracias por todo, de verdad.<br>
+Te amo, Karina
+</div>
+
+<!-- SPOTIFY -->
+<iframe id="spotify"
+src="https://open.spotify.com/embed/playlist/39NrY9zNmeeaRvBIwWU8gX"
+width="360" height="152" frameborder="0"
+allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+<script>
+const portal = document.getElementById("portal");
+
+// Partículas suaves del portal
+function spawnPortalParticles() {
+    const rect = portal.getBoundingClientRect();
+    const centerX = rect.left + rect.width/2;
+    const centerY = rect.top + rect.height/2;
+
+    const p = document.createElement("div");
+    p.className="portal-particle";
+
+    const angle = Math.random()*2*Math.PI;
+    const dist = 70 + Math.random()*30;
+    p.style.left = centerX + "px";
+    p.style.top = centerY + "px";
+    p.style.setProperty('--dx', Math.cos(angle)*dist + "px");
+    p.style.setProperty('--dy', Math.sin(angle)*dist + "px");
+
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+}
+setInterval(spawnPortalParticles,100);
+
+// Click en portal
+portal.addEventListener("click",()=> {
+    const rect = portal.getBoundingClientRect();
+
+    // Explosión de partículas al tocar
+    for(let i=0;i<50;i++){
+        const p=document.createElement("div");
+        p.className="portal-particle";
+        const angle = Math.random()*2*Math.PI;
+        const dist = 80 + Math.random()*50;
+        p.style.left = rect.left + rect.width/2 + "px";
+        p.style.top = rect.top + rect.height/2 + "px";
+        p.style.setProperty('--dx', (Math.cos(angle)*dist)+"px");
+        p.style.setProperty('--dy', (Math.sin(angle)*dist - 50)+"px");
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),1000);
+    }
+
+    // Desaparece el portal
+    portal.style.display="none";
+
+    // Mostrar título, mensaje y Spotify
+    document.getElementById("title").style.opacity = "1";
+    const msg = document.getElementById("message");
+    msg.style.opacity = "1";
+    msg.style.transform = "translateX(-50%) scale(1)";
+    document.getElementById("spotify").style.display = "block";
+
+    // Corazones flotando
+    setInterval(()=> {
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.style.left=(Math.random()*90)+"vw";
+        heart.style.top="-20px";
+        heart.style.width=(14+Math.random()*10)+"px";
+        heart.style.height=heart.style.width;
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),9000);
+    },400);
+
+    // Imágenes flotantes
+    const images=[
+        "snoopy1.png","snoopy2.png","snoopy3.png","snoopy4.png","snoopy5.png",
+        "cinna1.png","cinna2.png","cinna3.png","cinna4.png","cinna5.png"
+    ];
+    for(let i=0;i<20;i++){
+        const img=document.createElement("img");
+        img.src=images[i%images.length];
+        img.className="float-img";
+        img.style.width=(60+Math.random()*40)+"px";
+        img.style.left=(Math.random()*90)+"vw";
+        img.style.top=(Math.random()*100)+"vh";
+        img.style.opacity="1";
+        img.style.animation=`floatAnim ${(20 + Math.random()*15)}s linear infinite`;
+        document.body.appendChild(img);
+    }
+});
+</script>
+</body>
+</html>
